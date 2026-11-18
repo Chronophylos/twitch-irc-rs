@@ -13,6 +13,9 @@ Version numbers follow [Semantic Versioning](https://semver.org/).
 - Minor: Log a summary of wanted, parted, newly joined, retried unconfirmed, and already confirmed channels at the end of `set_wanted_channels` (#239).
 - Bugfix: Coalesce queued JOIN/PART commands while a connection is initializing, preventing duplicate JOINs and redundant JOIN/PART pairs from accumulating before the connection opens (#238).
 - Minor: Significantly improved performance of `set_wanted_channels`, `join`, `part`, `get_channel_status`, incoming `JOIN`/`PART` handling, and associated metrics updates (#237).
+- Breaking: Replaced `chrono` with `jiff` 1.0. `server_timestamp` on `ClearChatMessage`, `ClearMsgMessage`,
+  `PrivmsgMessage` and `UserNoticeMessage`, and `UserAccessToken::created_at`/`expires_at` are now `jiff::Timestamp`
+  instead of `chrono::DateTime<Utc>`. Serialized `UserAccessToken`s stored by previous versions still load unchanged.
 
 ## v6.1.3
 
